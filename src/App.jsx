@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { FiChevronDown, FiMenu, FiPhone, FiX } from "react-icons/fi";
+import { productPricing } from "./data/products";
 
 const heroImage = "/hero1.webp";
 
 export default function ReliafAgrotechWebsite() {
 const [cart, setCart] = useState([]);
-const [showAllProducts, setShowAllProducts] = useState(false);
+const [selectedVariants, setSelectedVariants] = useState({});
 const [name,setName] = useState("");
 const [mobile,setMobile] = useState("");
 const [village,setVillage] = useState("");
@@ -210,13 +211,13 @@ desc:"Nature's micro power for healthy crops, stronger roots and higher yields."
 },
 
 {
-title:"RE BACILA",
+title:"RE BASILA",
 image:"/rebacila.webp",
 desc:"Beneficial Bacillus formulation for soil health, disease protection and better productivity."
 },
 
 {
-title:"RE PAECILO",
+title:"RE PASILA",
 image:"/repaecilo.webp",
 desc:"Powerful bio-formulation for nematode management, stronger roots and healthy crop growth."
 },
@@ -246,10 +247,7 @@ desc:"Complete multi-nutrient formula for balanced nutrition, better growth and 
 },
 
 ];
-const visibleProducts =
-  showAllProducts
-    ? products
-    : products.slice(0, 8);
+const visibleProducts = products;
 const productSlug = (title) => ({
   "Reliaf P+": "reliaf-p-plus",
   "Reliaf K+": "reliaf-k-plus",
@@ -257,19 +255,22 @@ const productSlug = (title) => ({
   "Reliaf Z+": "reliaf-z-plus",
   "Humi boost": "humi-boost",
 }[title] || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""));
+const getPricing = (item) => productPricing[productSlug(item.title)] || [];
+const getSelectedVariant = (item) => getPricing(item)[selectedVariants[productSlug(item.title)] || 0];
+const sameCartItem = (product, item) => product.title === item.title && product.variantKey === item.variantKey;
 const addToCart = (item) => {
+const variant = getSelectedVariant(item);
+if (!variant) return;
 
 setCart((prevCart) => {
 
-const existing = prevCart.find(
-(p) => p.title === item.title
-);
+const existing = prevCart.find((p) => sameCartItem(p, { ...item, variantKey: variant.key }));
 
 if(existing){
 
 return prevCart.map((p)=>
 
-p.title === item.title
+p.title === item.title && p.variantKey === variant.key
 ? { ...p, qty: p.qty + 1 }
 : p
 
@@ -283,6 +284,8 @@ return [
 
 {
 ...item,
+...variant,
+variantKey: variant.key,
 qty: 1
 }
 
@@ -314,7 +317,7 @@ const handleSubmit = async (e) => {
           village: village,
 
           product_name: cart
-            .map(item => `${item.title} (${item.qty})`)
+            .map(item => `${item.title} - ${item.packing} (${item.qty})`)
             .join(", "),
 
           quantity: cart.reduce(
@@ -322,8 +325,7 @@ const handleSubmit = async (e) => {
             0
           ),
 
-          // Product prices are confirmed by the sales team, so no amount is charged online.
-          amount: 0,
+          amount: cart.reduce((total, item) => total + Math.round(item.mrp * 0.9) * item.qty, 0),
 
           requirement: [requirement, `Preferred payment method: ${paymentMethod}`]
             .filter(Boolean)
@@ -868,6 +870,8 @@ data-aos-delay={(index % 4) * 75}
 className="
 product-card
 group
+flex
+flex-col
 bg-white
 rounded-3xl
 overflow-hidden
@@ -890,7 +894,7 @@ flex
 justify-center
 items-center
   h-[240px] sm:h-[280px] md:h-[320px]
-  px-4
+  px-5 py-3
 overflow-hidden
 ">
 
@@ -900,8 +904,8 @@ overflow-hidden
   decoding="async"
   alt={item.title}
   className="
-  max-h-full
-  max-w-full
+  h-full
+  w-full
   object-contain
   rounded-xl
   product-image
@@ -916,7 +920,7 @@ overflow-hidden
 
 {/* PRODUCT CONTENT */}
 
-<div className="p-5 sm:p-6">
+<div className="flex flex-1 flex-col p-5 sm:p-6">
 
 <h3 className="
 text-xl
@@ -939,11 +943,32 @@ leading-7
 {item.desc}
 </p>
 
+{getPricing(item).length > 0 && (() => {
+  const pricing = getPricing(item);
+  const selectedVariant = getSelectedVariant(item);
+  return <div className="mt-4 rounded-xl border border-green-100 bg-green-50 p-3 text-sm">
+    <label className="block font-semibold text-green-800">
+      Pack size
+      <select
+        value={selectedVariants[productSlug(item.title)] || 0}
+        onChange={(event) => setSelectedVariants((current) => ({ ...current, [productSlug(item.title)]: Number(event.target.value) }))}
+        className="mt-2 w-full rounded-lg border border-green-200 bg-white px-3 py-2 text-slate-700 outline-none focus:border-green-500"
+      >
+        {pricing.map((variant, variantIndex) => <option key={variant.key} value={variantIndex}>{variant.packing}</option>)}
+      </select>
+    </label>
+    <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+      <span className="text-slate-500 line-through">MRP Rs. {selectedVariant.mrp}</span>
+      <span className="font-black text-green-700">10% off: Rs. {Math.round(selectedVariant.mrp * 0.9)}</span>
+    </div>
+  </div>;
+})()}
+
 {/* BUTTONS */}
 
 <div className="flex gap-2 sm:gap-3 mt-6">
 
-{cart.find((p)=>p.title===item.title) ? (
+{cart.find((p)=>p.title===item.title && p.variantKey === getSelectedVariant(item)?.key) ? (
 
 <div className="
 flex
@@ -965,7 +990,7 @@ setCart((prev)=>
 prev
 .map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === getSelectedVariant(item)?.key
 ? {...p, qty:p.qty-1}
 : p
 
@@ -994,7 +1019,7 @@ px-3
 ">
 
 {
-cart.find((p)=>p.title===item.title)?.qty
+cart.find((p)=>p.title===item.title && p.variantKey === getSelectedVariant(item)?.key)?.qty
 }
 
 </span>
@@ -1006,7 +1031,7 @@ setCart((prev)=>
 
 prev.map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === getSelectedVariant(item)?.key
 ? {...p, qty:p.qty+1}
 : p
 
@@ -1084,24 +1109,6 @@ Inquiry
 </div>
 
 ))}
-</div>
-
-<div className="text-center mt-10" data-aos="fade-up">
-  <button
-    onClick={() => setShowAllProducts(!showAllProducts)}
-    className="
-      bg-green-700
-      text-white
-      px-6
-      py-3
-      rounded-xl button-lift
-      font-semibold
-    "
-  >
-    {showAllProducts
-      ? "Show Less Products"
-      : "View All Products"}
-  </button>
 </div>
 
 </section>
@@ -1527,7 +1534,10 @@ shadow
 </h3>
 
 <p className="text-gray-600">
-Quantity: {item.qty}
+Pack: {item.packing} | Quantity: {item.qty}
+</p>
+<p className="text-sm text-green-700">
+MRP Rs. {item.mrp} | 10% offer price: Rs. {Math.round(item.mrp * 0.9)} each
 </p>
 
 </div>
@@ -1546,7 +1556,7 @@ setCart((prev)=>
 
 prev.map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === item.variantKey
 ? {...p, qty:p.qty+1}
 : p
 
@@ -1574,7 +1584,7 @@ setCart((prev)=>
 prev
 .map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === item.variantKey
 ? {...p, qty:p.qty-1}
 : p
 
@@ -1618,6 +1628,11 @@ Remove
 
 ))}
 
+</div>
+
+<div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-green-100 pt-5 text-lg font-bold text-green-800">
+  <span>Order total after 10% MRP discount</span>
+  <span>Rs. {cart.reduce((total, item) => total + Math.round(item.mrp * 0.9) * item.qty, 0)}</span>
 </div>
 
 </div>
@@ -1732,7 +1747,7 @@ No product selected
 cart.map((item,index)=>(
 
 <p key={index}>
-{item.title} × {item.qty}
+{item.title} ({item.packing}) × {item.qty} - Rs. {Math.round(item.mrp * 0.9) * item.qty}
 </p>
 
 ))
@@ -1808,28 +1823,20 @@ ${loading ? "opacity-50 cursor-not-allowed" : "hover:scale-105"}
 </section>
 {/* MOBILE STICKY BUTTONS */}
 {cart.length > 0 && (
-  <a
-    href="#order"
-    className="
-    fixed
-    bottom-24
-    right-5
-    bg-green-700
-    text-white
-    px-5
-    py-3
-    rounded-full
-    shadow-2xl
-    z-50
-    font-bold
-    hover:bg-green-800
-    hover:scale-105
-    transition-all
-    duration-300
-    "
-  >
-    🛒 Order ({cart.reduce((total, item) => total + item.qty, 0)})
-  </a>
+  <div className="fixed bottom-20 left-4 right-4 z-50 flex items-center justify-between gap-3 rounded-2xl border border-green-200 bg-white/95 px-4 py-3 shadow-2xl backdrop-blur md:bottom-5 md:left-auto md:right-5 md:min-w-[360px]">
+    <div className="min-w-0">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Your cart</p>
+      <p className="truncate font-bold text-green-800">
+        {cart.reduce((total, item) => total + item.qty, 0)} item(s) · Rs. {cart.reduce((total, item) => total + Math.round(item.mrp * 0.9) * item.qty, 0)}
+      </p>
+    </div>
+    <a
+      href="#order"
+      className="shrink-0 rounded-xl bg-green-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+    >
+      Review Order
+    </a>
+  </div>
 )}
 <div className="fixed bottom-0 left-0 w-full bg-white shadow-2xl p-3 flex justify-around md:hidden z-50">
 

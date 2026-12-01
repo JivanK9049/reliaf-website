@@ -18,10 +18,72 @@ export const products = [
   { slug: "fast-spreader", title: "Fast Spreader", image: "/fast-spreader.webp", desc: "Improves spray spreading and absorption on crop leaves." },
   { slug: "soya-special", title: "Soya Special", image: "/soya-special.webp", desc: "Balanced nutrition for soybean crop growth and better production." },
   { slug: "re-trico", title: "RE TRICO", image: "/retrico.webp", desc: "Nature's micro power for healthy crops, stronger roots and higher yields." },
-  { slug: "re-bacila", title: "RE BACILA", image: "/rebacila.webp", desc: "Beneficial Bacillus formulation for soil health, disease protection and better productivity." },
-  { slug: "re-paecilo", title: "RE PAECILO", image: "/repaecilo.webp", desc: "Powerful bio-formulation for nematode management, stronger roots and healthy crop growth." },
+  { slug: "re-basila", title: "RE BASILA", image: "/rebacila.webp", desc: "Beneficial Bacillus formulation for soil health, disease protection and better productivity." },
+  { slug: "re-pasila", title: "RE PASILA", image: "/repaecilo.webp", desc: "Powerful bio-formulation for nematode management, stronger roots and healthy crop growth." },
   { slug: "re-flower", title: "RE FLOWER", image: "/reflower.webp", desc: "Promotes flowering, pollination, fruit setting and higher crop yield." },
   { slug: "rhizo-max", title: "RHIZO MAX", image: "/rhizomax.webp", desc: "Advanced root promoter for stronger roots, nutrient uptake and vigorous growth." },
   { slug: "re-sudo", title: "RE SUDO", image: "/resudo.webp", desc: "Bio-enriched microbial formulation for healthy soil, stronger plants and higher yields." },
   { slug: "grow-mix-fert", title: "GROW MIX FERT", image: "/growmixfert.webp", desc: "Complete multi-nutrient formula for balanced nutrition, better growth and maximum productivity." },
 ];
+
+export const productPricing = {
+  "re-stick": [
+    { key: "100-ml", packing: "100 ml", caseQuantity: 90, price: 59, mrp: 150 },
+    { key: "250-ml", packing: "250 ml", caseQuantity: 30, price: 110, mrp: 250 },
+    { key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 185, mrp: 500 },
+    { key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 250, mrp: 1000 },
+    { key: "20-litre", packing: "20 litre", caseQuantity: 1, price: 7000, mrp: 6000 },
+  ],
+  "re-npk-conso": [
+    { key: "1-litre-1000", packing: "1 litre", caseQuantity: 10, price: 440, mrp: 1000 },
+    { key: "1-litre-1100", packing: "1 litre", caseQuantity: 10, price: 420, mrp: 1100 },
+  ],
+  "reliaf-banana-king": [{ key: "4-litre", packing: "4 litre", caseQuantity: 2, price: 2250, mrp: 2900 }],
+  "reliaf-sugar-king": [{ key: "4-litre", packing: "4 litre", caseQuantity: 2, price: 2250, mrp: 2900 }],
+  "reliaf-pomo-king": [{ key: "4-litre", packing: "4 litre", caseQuantity: 2, price: 2250, mrp: 2900 }],
+  "root-faster-98": [
+    { key: "500-gm", packing: "500 gm", caseQuantity: 12, price: 220, mrp: 750 },
+    { key: "1-kg", packing: "1 kg", caseQuantity: 12, price: 410, mrp: 1400 },
+  ],
+  "reliaf-p-plus": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 350, mrp: 900 }],
+  "reliaf-k-plus": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 350, mrp: 900 }],
+  "reliaf-n-plus": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 350, mrp: 900 }],
+  "reliaf-z-plus": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 350, mrp: 900 }],
+  "re-basila": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 385, mrp: 1000 }],
+  "re-pasila": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 390, mrp: 1000 }],
+  "re-trico": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 370, mrp: 1000 }],
+  "re-sudo": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 370, mrp: 1000 }],
+  "setting-plus": [{ key: "1-gm", packing: "1 gm", caseQuantity: 10, price: 510, mrp: 1050 }],
+  
+  "all-in-one": [
+    { key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 550, mrp: 800 },
+    { key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 1100, mrp: 1200 },
+  ],
+  "re-flower": [{ key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 1000, mrp: 1050 }],
+  "fast-spreader": [
+    { key: "50-ml", packing: "50 ml", caseQuantity: 105, price: 110, mrp: 170 },
+    { key: "100-ml", packing: "100 ml", caseQuantity: 60, price: 190, mrp: 260 },
+    { key: "250-ml", packing: "250 ml", caseQuantity: 30, price: 460, mrp: 580 },
+    { key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 910, mrp: 1100 },
+  ],
+  "soya-special": [
+    { key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 510, mrp: 700 },
+    { key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 995, mrp: 1200 },
+  ],
+  "corn-special": [
+    { key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 510, mrp: 700 },
+    { key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 910, mrp: 1200 },
+  ],
+  "tur-udid-special": [
+    { key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 510, mrp: 700 },
+    { key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 910, mrp: 1200 },
+  ],
+  "cotton-special": [
+    { key: "500-ml", packing: "500 ml", caseQuantity: 20, price: 510, mrp: 700 },
+    { key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 910, mrp: 1200 },
+  ],
+  "humi-boost": [
+    { key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 380, mrp: 650 },
+    { key: "5-litre", packing: "5 litre", caseQuantity: 2, price: 1800, mrp: 1900 },
+  ],
+};
