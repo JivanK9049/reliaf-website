@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { FiChevronDown, FiMenu, FiPhone, FiX } from "react-icons/fi";
+import { productPricing } from "./data/products";
 
 const heroImage = "/hero1.webp";
 
 export default function ReliafAgrotechWebsite() {
 const [cart, setCart] = useState([]);
-const [showAllProducts, setShowAllProducts] = useState(false);
+const [selectedVariants, setSelectedVariants] = useState({});
 const [name,setName] = useState("");
 const [mobile,setMobile] = useState("");
 const [village,setVillage] = useState("");
@@ -15,6 +16,7 @@ const [loading, setLoading] = useState(false);
 const [showMobileMenu, setShowMobileMenu] = useState(false);
 const [qualityOpen, setQualityOpen] = useState(false);
 const [lang,setLang]=useState("en");
+const [productSearch, setProductSearch] = useState("");
 
 useEffect(() => {
   document.title =
@@ -210,13 +212,13 @@ desc:"Nature's micro power for healthy crops, stronger roots and higher yields."
 },
 
 {
-title:"RE BACILA",
+title:"RE BASILA",
 image:"/rebacila.webp",
 desc:"Beneficial Bacillus formulation for soil health, disease protection and better productivity."
 },
 
 {
-title:"RE PAECILO",
+title:"RE PASILA",
 image:"/repaecilo.webp",
 desc:"Powerful bio-formulation for nematode management, stronger roots and healthy crop growth."
 },
@@ -246,10 +248,7 @@ desc:"Complete multi-nutrient formula for balanced nutrition, better growth and 
 },
 
 ];
-const visibleProducts =
-  showAllProducts
-    ? products
-    : products.slice(0, 8);
+const visibleProducts = products.filter((item) => item.title.toLowerCase().includes(productSearch.trim().toLowerCase()));
 const productSlug = (title) => ({
   "Reliaf P+": "reliaf-p-plus",
   "Reliaf K+": "reliaf-k-plus",
@@ -257,19 +256,22 @@ const productSlug = (title) => ({
   "Reliaf Z+": "reliaf-z-plus",
   "Humi boost": "humi-boost",
 }[title] || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""));
+const getPricing = (item) => productPricing[productSlug(item.title)] || [];
+const getSelectedVariant = (item) => getPricing(item)[selectedVariants[productSlug(item.title)] || 0];
+const sameCartItem = (product, item) => product.title === item.title && product.variantKey === item.variantKey;
 const addToCart = (item) => {
+const variant = getSelectedVariant(item);
+if (!variant) return;
 
 setCart((prevCart) => {
 
-const existing = prevCart.find(
-(p) => p.title === item.title
-);
+const existing = prevCart.find((p) => sameCartItem(p, { ...item, variantKey: variant.key }));
 
 if(existing){
 
 return prevCart.map((p)=>
 
-p.title === item.title
+p.title === item.title && p.variantKey === variant.key
 ? { ...p, qty: p.qty + 1 }
 : p
 
@@ -283,6 +285,8 @@ return [
 
 {
 ...item,
+...variant,
+variantKey: variant.key,
 qty: 1
 }
 
@@ -314,7 +318,7 @@ const handleSubmit = async (e) => {
           village: village,
 
           product_name: cart
-            .map(item => `${item.title} (${item.qty})`)
+            .map(item => `${item.title} - ${item.packing} (${item.qty})`)
             .join(", "),
 
           quantity: cart.reduce(
@@ -322,8 +326,7 @@ const handleSubmit = async (e) => {
             0
           ),
 
-          // Product prices are confirmed by the sales team, so no amount is charged online.
-          amount: 0,
+          amount: cart.reduce((total, item) => total + item.price * item.qty, 0),
 
           requirement: [requirement, `Preferred payment method: ${paymentMethod}`]
             .filter(Boolean)
@@ -667,14 +670,12 @@ className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-2 text-sm font
 <section
   className="
   relative
-  min-h-screen
+  min-h-[min(780px,calc(100svh-96px))]
   flex
   items-center
   overflow-hidden
   text-white
-  px-5
-  py-8
-  md:py-16
+  px-5 py-14 md:px-8 md:py-20
   "
 >
 
@@ -686,9 +687,10 @@ className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-2 text-sm font
   decoding="async"
   className="absolute inset-0 h-full w-full object-cover"
 />
-<div className="absolute inset-0 bg-[rgba(0,80,30,0.65)]"></div>
+<div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,38,25,.88)_0%,rgba(7,55,32,.76)_52%,rgba(4,55,31,.34)_100%)]"></div>
+<div className="absolute inset-0 bg-gradient-to-t from-green-950/45 via-transparent to-green-950/15"></div>
 
-<div className="relative z-10 max-w-7xl mx-auto">
+<div className="relative z-10 mx-auto w-full max-w-7xl">
 
 
 
@@ -730,7 +732,7 @@ className="w-full h-full object-contain"
 
 {/* HERO CONTENT */}
 
-<div className="hero-content-card max-w-4xl mx-auto text-center mt-12">
+<div className="hero-content-card max-w-4xl text-left mt-2 md:mt-6">
 
 {/* LEFT SIDE */}
 
@@ -742,7 +744,7 @@ className="w-full h-full object-contain"
   md:text-7xl
   font-extrabold
   leading-tight
-  text-center
+  text-left
   text-white
   drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]
   "
@@ -760,10 +762,9 @@ className="w-full h-full object-contain"
   md:text-2xl
   mt-6
   leading-relaxed
-  text-center
+  text-left
   text-white
-  max-w-3xl
-  mx-auto
+  max-w-2xl
   drop-shadow-lg
   "
 >
@@ -772,19 +773,17 @@ className="w-full h-full object-contain"
 
 </p>
 
-<div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center">
+<div className="flex flex-col sm:flex-row gap-3 mt-8">
 
   <a
     href="#products"
     className="
-    bg-white
-    text-green-700
-    px-8
-    py-4
-    rounded-2xl
+    bg-lime-300
+    text-green-950
+    px-7 py-4 rounded-xl
     font-bold
     shadow-xl
-    hover:scale-105
+    hover:bg-lime-200
     hover:shadow-2xl
     transition
     text-center
@@ -796,11 +795,8 @@ className="w-full h-full object-contain"
   <a
     href="/contact"
     className="
-    border-2
-    border-white
-    px-8
-    py-4
-    rounded-2xl
+    border border-white/70
+    px-7 py-4 rounded-xl
     font-bold
     hover:bg-white
     hover:text-green-700
@@ -814,11 +810,8 @@ className="w-full h-full object-contain"
   <a
     href="/leadership"
     className="
-    bg-green-900
-    text-white
-    px-8
-    py-4
-    rounded-2xl
+    bg-white/10 text-white border border-white/20
+    px-7 py-4 rounded-xl backdrop-blur
     font-bold
     hover:scale-105
     transition
@@ -830,10 +823,10 @@ className="w-full h-full object-contain"
 
 </div>
 
-<div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-semibold text-green-50">
-  <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur">Research-led solutions</span>
-  <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur">Quality assured</span>
-  <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur">Built for Indian farms</span>
+<div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-green-50">
+  <span>✓ Research-led solutions</span>
+  <span>✓ Quality assured</span>
+  <span>✓ Built for Indian farms</span>
 </div>
 </div> 
 {/* RIGHT SIDE IMAGE */}
@@ -846,18 +839,48 @@ className="w-full h-full object-contain"
 
 </section>
 
+<section className="trust-strip border-b border-green-100 bg-white px-5 py-6 md:px-8">
+  <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-3 sm:gap-8">
+    <div className="flex items-center gap-4"><span className="trust-icon">01</span><div><p className="font-bold text-slate-900">Science-backed agriculture</p><p className="text-sm text-slate-500">Biological and crop nutrition solutions</p></div></div>
+    <div className="flex items-center gap-4"><span className="trust-icon">02</span><div><p className="font-bold text-slate-900">Quality at every step</p><p className="text-sm text-slate-500">Manufacturing and lab testing standards</p></div></div>
+    <div className="flex items-center gap-4"><span className="trust-icon">03</span><div><p className="font-bold text-slate-900">Support for the grower</p><p className="text-sm text-slate-500">Practical guidance for Indian farms</p></div></div>
+  </div>
+</section>
+
+<section className="about-showcase px-5 py-16 sm:px-8 sm:py-24">
+  <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+    <div className="about-photo-wrap"><img src="/research-quality.webp" alt="Agricultural research and product quality at Reliaf Agrotech" loading="lazy" /><div className="about-photo-note"><span className="text-xs font-bold uppercase tracking-[.18em] text-green-700">Our promise</span><p className="mt-1 text-lg font-bold text-slate-900">Better inputs. Stronger farms.</p></div></div>
+    <div className="max-w-xl">
+      <p className="section-eyebrow">ROOTED IN AGRICULTURE</p>
+      <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">Practical science for a more productive tomorrow.</h2>
+      <p className="mt-5 text-base leading-8 text-slate-600">Reliaf Agrotech develops biological and crop nutrition solutions that help farmers care for their soil, support healthy crop growth and make informed choices through the season.</p>
+      <div className="mt-7 grid gap-4 sm:grid-cols-2">
+        <a href="/quality/lab-testing" className="about-link"><span className="about-link-mark">✳</span><span><b>Research & testing</b><small>Explore our quality process</small></span></a>
+        <a href="/quality/farmer-results" className="about-link"><span className="about-link-mark">↗</span><span><b>Farmer experiences</b><small>See results from the field</small></span></a>
+      </div>
+      <a href="/leadership" className="mt-8 inline-flex items-center gap-2 font-bold text-green-800 transition hover:gap-3">Get to know Reliaf <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
 
 {/* PRODUCTS */}
 
 <section id="products" className="product-showcase px-4 py-14 sm:px-6 sm:py-20 bg-white">
 
-<div className="mx-auto mb-12 max-w-3xl text-center" data-aos="fade-up">
+<div className="mx-auto mb-10 max-w-3xl text-center" data-aos="fade-up">
   <p className="font-bold tracking-[0.2em] text-green-700">RELIAF SOLUTIONS</p>
   <h2 className="mt-3 text-3xl font-black text-slate-800 md:text-5xl">Products made for healthier crops</h2>
-  <p className="mt-4 text-lg leading-8 text-slate-600">Explore trusted crop nutrition and biological solutions, then add the products you need to your enquiry.</p>
+  <p className="mt-4 text-lg leading-8 text-slate-600">Browse crop nutrition and biological solutions. Compare pack sizes and prices, then add products to your enquiry.</p>
+  <label className="catalog-search mx-auto mt-6 flex max-w-xl items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left shadow-sm">
+    <span className="text-lg text-green-700" aria-hidden="true">⌕</span>
+    <span className="sr-only">Search products</span>
+    <input value={productSearch} onChange={(event) => setProductSearch(event.target.value)} placeholder="Search products by name" className="min-w-0 flex-1 border-0 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400" />
+    {productSearch && <button type="button" onClick={() => setProductSearch("")} className="text-sm font-semibold text-green-800">Clear</button>}
+  </label>
+  <p className="mt-3 text-sm text-slate-500">Showing {visibleProducts.length} of {products.length} products</p>
 </div>
 
-<div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+{visibleProducts.length ? <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6">
 
 {visibleProducts.map((item,index)=>(
 
@@ -868,6 +891,8 @@ data-aos-delay={(index % 4) * 75}
 className="
 product-card
 group
+flex
+flex-col xl:flex-row
 bg-white
 rounded-3xl
 overflow-hidden
@@ -889,8 +914,8 @@ p-1
 flex
 justify-center
 items-center
-  h-[240px] sm:h-[280px] md:h-[320px]
-  px-4
+  h-[155px] sm:h-[170px] md:h-[185px] xl:h-[230px] xl:w-[30%] xl:flex-none
+  px-4 py-2
 overflow-hidden
 ">
 
@@ -900,8 +925,8 @@ overflow-hidden
   decoding="async"
   alt={item.title}
   className="
-  max-h-full
-  max-w-full
+  h-full
+  w-full
   object-contain
   rounded-xl
   product-image
@@ -916,11 +941,11 @@ overflow-hidden
 
 {/* PRODUCT CONTENT */}
 
-<div className="p-5 sm:p-6">
+<div className="flex flex-1 flex-col p-4 sm:p-5">
 
 <h3 className="
-text-xl
-sm:text-2xl
+text-lg
+sm:text-xl
 font-bold
 text-green-800
 text-center
@@ -931,19 +956,41 @@ leading-tight
 
 <p className="
 product-description
+text-sm
 text-gray-600
 text-center
-mt-3
-leading-7
+mt-2
+leading-6
 ">
 {item.desc}
 </p>
 
+{getPricing(item).length > 0 && (() => {
+  const pricing = getPricing(item);
+  const selectedVariant = getSelectedVariant(item);
+  return <div className="mt-3 rounded-xl border border-green-100 bg-green-50 p-2.5 text-sm">
+    <label className="block font-semibold text-green-800">
+      Pack size
+      <select
+        value={selectedVariants[productSlug(item.title)] || 0}
+        onChange={(event) => setSelectedVariants((current) => ({ ...current, [productSlug(item.title)]: Number(event.target.value) }))}
+        className="mt-2 w-full rounded-lg border border-green-200 bg-white px-3 py-2 text-slate-700 outline-none focus:border-green-500"
+      >
+        {pricing.map((variant, variantIndex) => <option key={variant.key} value={variantIndex}>{variant.packing}</option>)}
+      </select>
+    </label>
+    <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+      <span className={selectedVariant.mrp > selectedVariant.price ? "text-slate-500 line-through" : "text-slate-500"}>MRP Rs. {selectedVariant.mrp}</span>
+      <span className="font-black text-green-700">Price: Rs. {selectedVariant.price}</span>
+    </div>
+  </div>;
+})()}
+
 {/* BUTTONS */}
 
-<div className="flex gap-2 sm:gap-3 mt-6">
+<div className="flex gap-2 sm:gap-3 mt-3">
 
-{cart.find((p)=>p.title===item.title) ? (
+{cart.find((p)=>p.title===item.title && p.variantKey === getSelectedVariant(item)?.key) ? (
 
 <div className="
 flex
@@ -965,7 +1012,7 @@ setCart((prev)=>
 prev
 .map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === getSelectedVariant(item)?.key
 ? {...p, qty:p.qty-1}
 : p
 
@@ -994,7 +1041,7 @@ px-3
 ">
 
 {
-cart.find((p)=>p.title===item.title)?.qty
+cart.find((p)=>p.title===item.title && p.variantKey === getSelectedVariant(item)?.key)?.qty
 }
 
 </span>
@@ -1006,7 +1053,7 @@ setCart((prev)=>
 
 prev.map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === getSelectedVariant(item)?.key
 ? {...p, qty:p.qty+1}
 : p
 
@@ -1084,25 +1131,7 @@ Inquiry
 </div>
 
 ))}
-</div>
-
-<div className="text-center mt-10" data-aos="fade-up">
-  <button
-    onClick={() => setShowAllProducts(!showAllProducts)}
-    className="
-      bg-green-700
-      text-white
-      px-6
-      py-3
-      rounded-xl button-lift
-      font-semibold
-    "
-  >
-    {showAllProducts
-      ? "Show Less Products"
-      : "View All Products"}
-  </button>
-</div>
+</div> : <div className="rounded-2xl border border-dashed border-green-200 bg-white px-6 py-12 text-center text-slate-600">No products match “{productSearch}”. Try another product name.</div>}
 
 </section>
 
@@ -1527,7 +1556,10 @@ shadow
 </h3>
 
 <p className="text-gray-600">
-Quantity: {item.qty}
+Pack: {item.packing} | Quantity: {item.qty}
+</p>
+<p className="text-sm text-green-700">
+MRP Rs. {item.mrp} | Price: Rs. {item.price} each
 </p>
 
 </div>
@@ -1546,7 +1578,7 @@ setCart((prev)=>
 
 prev.map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === item.variantKey
 ? {...p, qty:p.qty+1}
 : p
 
@@ -1574,7 +1606,7 @@ setCart((prev)=>
 prev
 .map((p)=>
 
-p.title===item.title
+p.title===item.title && p.variantKey === item.variantKey
 ? {...p, qty:p.qty-1}
 : p
 
@@ -1618,6 +1650,11 @@ Remove
 
 ))}
 
+</div>
+
+<div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-green-100 pt-5 text-lg font-bold text-green-800">
+  <span>Order total</span>
+  <span>Rs. {cart.reduce((total, item) => total + item.price * item.qty, 0)}</span>
 </div>
 
 </div>
@@ -1732,7 +1769,7 @@ No product selected
 cart.map((item,index)=>(
 
 <p key={index}>
-{item.title} × {item.qty}
+{item.title} ({item.packing}) × {item.qty} - Rs. {item.price * item.qty}
 </p>
 
 ))
@@ -1808,28 +1845,20 @@ ${loading ? "opacity-50 cursor-not-allowed" : "hover:scale-105"}
 </section>
 {/* MOBILE STICKY BUTTONS */}
 {cart.length > 0 && (
-  <a
-    href="#order"
-    className="
-    fixed
-    bottom-24
-    right-5
-    bg-green-700
-    text-white
-    px-5
-    py-3
-    rounded-full
-    shadow-2xl
-    z-50
-    font-bold
-    hover:bg-green-800
-    hover:scale-105
-    transition-all
-    duration-300
-    "
-  >
-    🛒 Order ({cart.reduce((total, item) => total + item.qty, 0)})
-  </a>
+  <div className="fixed bottom-20 left-4 right-4 z-50 flex items-center justify-between gap-3 rounded-2xl border border-green-200 bg-white/95 px-4 py-3 shadow-2xl backdrop-blur md:bottom-5 md:left-auto md:right-5 md:min-w-[360px]">
+    <div className="min-w-0">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Your cart</p>
+      <p className="truncate font-bold text-green-800">
+        {cart.reduce((total, item) => total + item.qty, 0)} item(s) · Rs. {cart.reduce((total, item) => total + item.price * item.qty, 0)}
+      </p>
+    </div>
+    <a
+      href="#order"
+      className="shrink-0 rounded-xl bg-green-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-green-800"
+    >
+      Review Order
+    </a>
+  </div>
 )}
 <div className="fixed bottom-0 left-0 w-full bg-white shadow-2xl p-3 flex justify-around md:hidden z-50">
 
