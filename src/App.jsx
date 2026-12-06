@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { FiChevronDown, FiMenu, FiPhone, FiX } from "react-icons/fi";
 import { productPricing } from "./data/products";
 
-const heroImage = "/hero1.webp";
+const heroImage = "/hero-poster-dawn.png";
 
 export default function ReliafAgrotechWebsite() {
 const [cart, setCart] = useState([]);
@@ -370,11 +370,11 @@ const handleSubmit = async (e) => {
 
 return(
 
-<div className="min-h-screen bg-green-50">
+<div className="reliaf-home min-h-screen bg-green-50">
 
 {/* MODERN STICKY NAVBAR */}
 
-<header className="sticky top-0 z-50 relative overflow-visible border-b border-slate-200/80 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.07)] backdrop-blur-xl">
+<header className="home-header sticky top-0 z-50 relative overflow-visible border-b border-slate-200/80 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.07)] backdrop-blur-xl">
 
 <div className="hidden border-b border-green-900/20 bg-green-950 text-xs font-medium text-green-50 md:block">
   <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-2">
@@ -669,7 +669,7 @@ className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-2 text-sm font
 
 <section
   className="
-  relative
+  home-hero relative
   min-h-[min(780px,calc(100svh-96px))]
   flex
   items-center
@@ -687,61 +687,26 @@ className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-2 text-sm font
   decoding="async"
   className="absolute inset-0 h-full w-full object-cover"
 />
-<div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,38,25,.88)_0%,rgba(7,55,32,.76)_52%,rgba(4,55,31,.34)_100%)]"></div>
+<div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,31,20,.88)_0%,rgba(5,38,24,.68)_48%,rgba(5,38,24,.12)_100%)]"></div>
 <div className="absolute inset-0 bg-gradient-to-t from-green-950/45 via-transparent to-green-950/15"></div>
 
 <div className="relative z-10 mx-auto w-full max-w-7xl">
 
 
 
-{/* TOP BAR */}
-
-<div className="flex items-start md:items-center justify-between gap-4 flex-wrap">
-
-{/* LOGO + TITLE */}
-
-<div className="hidden md:flex items-center gap-4">
-
-<div className="bg-white p-2 rounded-2xl shadow-2xl flex items-center justify-center w-20 h-20 md:w-28 md:h-28 shrink-0">
-
-<img
-src="/logo.webp"
-alt="Reliaf Logo"
-className="w-full h-full object-contain"
-/>
-
-</div>
-
-<div>
-
-<h2 className="text-2xl md:text-4xl font-bold leading-tight">
-{t.title}
-</h2>
-
-<p className="text-sm md:text-lg opacity-90 mt-1">
-{t.subtitle}
-</p>
-
-</div>
-
-</div>
-
-
-
-</div>
-
 {/* HERO CONTENT */}
 
-<div className="hero-content-card max-w-4xl text-left mt-2 md:mt-6">
+<div className="hero-content-card max-w-3xl text-left mt-2 md:mt-6">
 
 {/* LEFT SIDE */}
 
 <div>
 
+<p className="mb-4 inline-flex items-center gap-2 rounded-full border border-lime-200/40 bg-green-950/35 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-lime-200 backdrop-blur-sm"><span className="h-2 w-2 rounded-full bg-lime-300"></span> Science for every growing season</p>
 <h1
   className="
-  text-5xl
-  md:text-7xl
+  text-4xl
+  md:text-6xl
   font-extrabold
   leading-tight
   text-left
@@ -749,17 +714,15 @@ className="w-full h-full object-contain"
   drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]
   "
 >
-  Reliaf Agrotech
+  Healthy soil.
 
-  <span className="block text-green-200">
-    Pvt Ltd
-  </span>
+  <span className="block text-lime-200">Stronger harvests.</span>
 </h1>
 
 <p
   className="
-  text-lg
-  md:text-2xl
+  text-base
+  md:text-xl
   mt-6
   leading-relaxed
   text-left
@@ -778,7 +741,7 @@ className="w-full h-full object-contain"
   <a
     href="#products"
     className="
-    bg-lime-300
+    hero-primary-cta bg-lime-300
     text-green-950
     px-7 py-4 rounded-xl
     font-bold
@@ -880,7 +843,7 @@ className="w-full h-full object-contain"
   <p className="mt-3 text-sm text-slate-500">Showing {visibleProducts.length} of {products.length} products</p>
 </div>
 
-{visibleProducts.length ? <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6">
+{visibleProducts.length ? <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
 
 {visibleProducts.map((item,index)=>(
 
@@ -892,7 +855,7 @@ className="
 product-card
 group
 flex
-flex-col xl:flex-row
+flex-col
 bg-white
 rounded-3xl
 overflow-hidden
@@ -914,7 +877,7 @@ p-1
 flex
 justify-center
 items-center
-  h-[155px] sm:h-[170px] md:h-[185px] xl:h-[230px] xl:w-[30%] xl:flex-none
+  h-[185px] sm:h-[205px]
   px-4 py-2
 overflow-hidden
 ">
