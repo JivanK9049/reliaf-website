@@ -42,7 +42,7 @@ export const productPricing = {
   "reliaf-sugar-king": [{ key: "4-litre", packing: "4 litre", caseQuantity: 2, price: 2250, mrp: 2900 }],
   "reliaf-pomo-king": [{ key: "4-litre", packing: "4 litre", caseQuantity: 2, price: 2250, mrp: 2900 }],
   "root-faster-98": [
-    { key: "500-gm", packing: "500 gm", caseQuantity: 12, price: 220, mrp: 750 },
+    { key: "500-gm", packing: "500 gm", caseQuantity: 12, price: 300, mrp: 750 },
     { key: "1-kg", packing: "1 kg", caseQuantity: 12, price: 410, mrp: 1400 },
   ],
   "reliaf-p-plus": [{ key: "1-litre", packing: "1 litre", caseQuantity: 10, price: 350, mrp: 900 }],
