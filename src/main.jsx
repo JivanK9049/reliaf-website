@@ -21,6 +21,8 @@ const Dealership = lazy(() => import("./pages/Dealership"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const FarmerDemo = lazy(() => import("./pages/FarmerDemo"));
+const CropHelp = lazy(() => import("./pages/CropHelp"));
+const CropHelpAdmin = lazy(() => import("./pages/CropHelpAdmin"));
 const LuckyDrawCoupon = lazy(() => import("./pages/LuckyDrawCoupon"));
 const EmployeeTracking = lazy(() => import("./pages/EmployeeTracking"));
 const EmployeeLogin = lazy(() => import("./pages/EmployeeLogin"));
@@ -62,6 +64,8 @@ createRoot(document.getElementById("root")).render(
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/products/:slug" element={<ProductPage />} />
         <Route path="/farmer-demo" element={<FarmerDemo />} />
+        <Route path="/crop-help" element={<CropHelp />} />
+        <Route path="/admin/crop-help" element={<ProtectedRoute><CropHelpAdmin /></ProtectedRoute>} />
         <Route path="/lucky-draw-coupon" element={<ProtectedRoute><LuckyDrawCoupon /></ProtectedRoute>} />
         <Route path="/employee-tracking" element={<EmployeeTracking />} />
         <Route path="/employee-tracking/login" element={<EmployeeLogin />} />

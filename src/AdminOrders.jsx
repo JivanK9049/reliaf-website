@@ -616,7 +616,7 @@ export default function AdminOrders() {
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Admin Dashboard</h1>
               <p className="mt-2 max-w-xl text-emerald-50/90">Track orders, manage dealership applications, and act on work that needs attention.</p>
             </div>
-            <button onClick={async () => { await supabase.auth.signOut(); navigate("/admin/login"); }} className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-3 font-semibold ring-1 ring-white/30 transition hover:bg-red-500"><FaSignOutAlt /> Logout</button>
+            <div className="flex flex-wrap gap-2"><a href="/admin/crop-help" className="inline-flex items-center rounded-xl bg-lime-300 px-4 py-3 font-bold text-green-950 transition hover:bg-lime-200">Crop help inbox</a><button onClick={async () => { await supabase.auth.signOut(); navigate("/admin/login"); }} className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-3 font-semibold ring-1 ring-white/30 transition hover:bg-red-500"><FaSignOutAlt /> Logout</button></div>
           </div>
         </header>
 

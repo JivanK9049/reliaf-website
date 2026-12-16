@@ -501,9 +501,15 @@ Products
 <a href="/farmer-demo" className="rounded-lg px-3 py-2 transition hover:bg-green-50 hover:text-green-800">
   Farmer Demo
 </a>
+<a href="/crop-help" className="rounded-lg px-3 py-2 transition hover:bg-green-50 hover:text-green-800">
+  Crop Help
+</a>
 
 <a href="/employee-tracking/login" className="rounded-lg px-3 py-2 transition hover:bg-green-50 hover:text-green-800">
   Employee Login
+</a>
+<a href="/admin/login" className="rounded-lg px-3 py-2 transition hover:bg-green-50 hover:text-green-800">
+  Admin Login
 </a>
 
 <a href="/contact" className="rounded-lg px-3 py-2 transition hover:bg-green-50 hover:text-green-800">
@@ -646,6 +652,7 @@ className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-2 text-sm font
     >
       Farmer Demo
     </a>
+    <a href="/crop-help" onClick={() => setShowMobileMenu(false)} className="block p-4 border-b">Crop Help</a>
     <a
       href="/employee-tracking/login"
       onClick={() => setShowMobileMenu(false)}
@@ -653,6 +660,7 @@ className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-2 text-sm font
     >
       Employee Login
     </a>
+    <a href="/admin/login" onClick={() => setShowMobileMenu(false)} className="block p-4 border-b">Admin Login</a>
     <a
       href="/privacy-policy"
       onClick={() => setShowMobileMenu(false)}
@@ -1869,6 +1877,8 @@ Reliaf Agrotech Pvt Ltd
 <p>CIN: U20210PN2025PTC241544</p>
 
 </div>
+
+<a href="/admin/login" className="mt-5 inline-block text-sm font-semibold text-green-300 underline-offset-4 hover:underline">Admin Login</a>
 
 <p className="mt-6 text-gray-400">
 © {new Date().getFullYear()} Reliaf Agrotech Pvt Ltd. All Rights Reserved.
